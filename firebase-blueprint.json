@@ -1,0 +1,518 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private authenticated user account and role metadata isolated per UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Verified user email address."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["farmer", "extension_worker", "admin"],
+          "description": "Application role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Server-recognized admin authorization record keyed by UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "FarmProfile": {
+      "title": "FarmProfile",
+      "description": "Personalized Bangladesh smallholder farm profile with explicit memory consent.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nameBn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "roleLabelBn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "roleLabelEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "locationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "districtBn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "districtEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "upazilaBn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "upazilaEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "totalLandDecimals": {
+          "type": "number"
+        },
+        "soilTypeBn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "soilTypeEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["bn", "en"]
+        },
+        "consentMemoryStorage": {
+          "type": "boolean"
+        },
+        "consentUpdatedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "crops": {
+          "type": "array",
+          "description": "Bounded list of up to 15 registered farm crops."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "nameBn",
+        "nameEn",
+        "roleLabelBn",
+        "roleLabelEn",
+        "locationId",
+        "districtBn",
+        "districtEn",
+        "upazilaBn",
+        "upazilaEn",
+        "totalLandDecimals",
+        "soilTypeBn",
+        "soilTypeEn",
+        "preferredLanguage",
+        "consentMemoryStorage",
+        "consentUpdatedAt",
+        "crops",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkflowTask": {
+      "title": "WorkflowTask",
+      "description": "Farmer agricultural task or follow-up reminder.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "titleBn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "titleEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "category": {
+          "type": "string",
+          "enum": ["irrigation", "fertilizer", "weather", "diagnosis", "harvest", "expense"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "dueDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "titleBn",
+        "titleEn",
+        "category",
+        "priority",
+        "dueDate",
+        "completed",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CropDiagnosisRecord": {
+      "title": "CropDiagnosisRecord",
+      "description": "Consented crop diagnosis summary stored under a farmer's workspace.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "crop": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "summaryBn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "summaryEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "confidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "date", "crop", "summaryBn", "summaryEn", "confidence", "createdAt"]
+    },
+    "RecommendationRecord": {
+      "title": "RecommendationRecord",
+      "description": "Consented AI agent recommendation saved to farmer memory.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "agent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "summaryBn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "summaryEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "date", "agent", "summaryBn", "summaryEn", "completed", "createdAt", "updatedAt"]
+    },
+    "KnowledgeArticleDoc": {
+      "title": "KnowledgeArticleDoc",
+      "description": "Curated agricultural guidance article managed by verified admins.",
+      "type": "object",
+      "properties": {
+        "titleBn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "titleEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "categoryBn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "summaryBn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "summaryEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "contentBn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "contentEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "publishedDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "referenceUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 240,
+          "pattern": "^https?://.+"
+        },
+        "provenance": {
+          "type": "string",
+          "enum": ["verified_guideline", "illustrative_demo"]
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "titleBn",
+        "titleEn",
+        "category",
+        "categoryBn",
+        "summaryBn",
+        "summaryEn",
+        "contentBn",
+        "contentEn",
+        "publisher",
+        "publishedDate",
+        "referenceUrl",
+        "provenance",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FeedbackIssueDoc": {
+      "title": "FeedbackIssueDoc",
+      "description": "Farmer or extension officer data quality or agronomy feedback item.",
+      "type": "object",
+      "properties": {
+        "reporterUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reporterName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["agronomy", "translation", "safety", "data_quality"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "reviewed", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["reporterUid", "reporterName", "category", "summary", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account metadata with PII isolation per owner UID."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Admin role grants verified on server/rules."
+    },
+    "/farms/{userId}": {
+      "schema": { "$ref": "#/entities/FarmProfile" },
+      "description": "Private personalized farm workspace document per authenticated farmer UID."
+    },
+    "/farms/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/WorkflowTask" },
+      "description": "Farmer workflow reminders and follow-up tasks owned by the parent farm."
+    },
+    "/farms/{userId}/diagnoses/{diagnosisId}": {
+      "schema": { "$ref": "#/entities/CropDiagnosisRecord" },
+      "description": "Consented crop doctor diagnosis summaries owned by the parent farm."
+    },
+    "/farms/{userId}/recommendations/{recId}": {
+      "schema": { "$ref": "#/entities/RecommendationRecord" },
+      "description": "Consented AI advisor recommendations owned by the parent farm."
+    },
+    "/knowledge_articles/{articleId}": {
+      "schema": { "$ref": "#/entities/KnowledgeArticleDoc" },
+      "description": "Admin-curated Bangladesh agricultural guidance articles."
+    },
+    "/feedback_issues/{issueId}": {
+      "schema": { "$ref": "#/entities/FeedbackIssueDoc" },
+      "description": "Agronomy and data quality feedback queue."
+    }
+  }
+}

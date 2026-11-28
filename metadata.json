@@ -1,0 +1,6 @@
+{
+  "name": "KRISHISATHI AI",
+  "description": "Bangladesh's Bangla-first AI-powered agricultural intelligence operating system connecting smallholder farmers with multi-agent advisory, crop diagnosis, climate intelligence, market analytics, and farm economics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

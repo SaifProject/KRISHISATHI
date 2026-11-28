@@ -1,0 +1,67 @@
+KRISHISATHI AI — PROJECT SUMMARY & DEVELOPER GUIDE
+=====================================================
+
+1. OVERVIEW
+-----------
+KRISHISATHI AI is a Bangla-first agricultural intelligence operating system designed for smallholder farmers, women farmers, extension officers (SAAOs), and agricultural cooperatives in Bangladesh.
+
+Core Capabilities:
+- Bilingual UI (Bangla & English) with Bengali numerals, BDT currency, Bigha/Decimal/Acre/Hectare, and Maund/Kg measurements.
+- 8-Agent AI Orchestrator (Farm Advisor, Crop Doctor, Climate Intelligence, Market Intelligence, Farm Finance, Knowledge Research, Safety & Verification, Follow-up).
+- AI Crop Doctor supporting text symptoms and image uploads (JPEG/PNG/WEBP <= 4MB) with non-diagnostic safety disclaimers and banned-chemical guardrails.
+- Persistent Cloud Firestore storage + Google Sign-In for /app and /admin.
+- Zero-login public demonstration workspaces (/demo-user and /demo-admin).
+- Farm Economics & Break-Even Calculator, Climate & Disaster Preparedness, Market Haat Price Explorer, RAG Knowledge Library, and Workflow Task Manager.
+
+2. APPLICATION ROUTES
+---------------------
+/             Public landing page
+/app          Live Farmer Operating System (Google Sign-In + Firestore)
+/demo-user    No-login Farmer Demo (Bogura smallholder sample)
+/demo-admin   No-login Admin Governance Demo
+/admin        Protected Administration Console (Google Admin or passcode)
+/audit        Audit & Activity Trail
+/data         Data Dictionary & Provenance Policy
+/security     Security, Privacy & Responsible AI Architecture
+/architecture Technical System Architecture
+/presentation Product Presentation
+/pitchdeck    10-Slide Interactive Pitch Deck
+
+3. KEY FILES & FOLDERS
+----------------------
+server.ts                           Express + Vite server & AI/Admin APIs
+server/agents.ts                    8-Agent Orchestrator (Gemini + Demo fallback)
+server/store.ts                     Demo baseline & audit store
+src/App.tsx                         Router, ErrorBoundary, FirebaseProvider
+src/context/FirebaseContext.tsx     Google Auth state & user initialization
+src/lib/firebase.ts                 Firebase SDK & Firestore initialization
+src/lib/farmFirestore.ts            Firestore CRUD & real-time subscriptions
+src/lib/firestoreErrors.ts          Structured Firestore error reporting
+src/lib/economics.ts                Bangladesh unit conversions & budget math
+src/lib/knowledge.ts                RAG knowledge base & injection sanitizer
+src/lib/climateMarketData.ts        District/Upazila climate & sample Haat data
+src/components/FarmerWorkspace.tsx  Main workspace shell (/app & /demo-user)
+src/pages/AdminConsolePage.tsx      Governance console (/admin & /demo-admin)
+firebase-blueprint.json             Firestore data schema blueprint
+firestore.rules                     Deployed Firestore security rules
+security_spec.md                    Firestore security invariants & test cases
+
+4. HOW TO GET THE CODE & PUSH TO GITHUB
+---------------------------------------
+Option A (Direct from AI Studio):
+  Use the GitHub integration or Download ZIP button in the top toolbar of the editor.
+
+Option B (Push from your computer after downloading ZIP):
+  1. Unzip the downloaded project folder and open a terminal inside it.
+  2. Run:
+     npm install
+     npm test
+     npm run lint
+     npm run build
+  3. Initialize Git and push to your repository:
+     git init
+     git add .
+     git commit -m "Initial commit: KRISHISATHI AI"
+     git branch -M main
+     git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+     git push -u origin main

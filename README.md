@@ -58,18 +58,3 @@ npm run lint
 npm run build
 npm run start
 ```
-
-## Pushing to GitHub
-
-1. Export or download the project code (or connect GitHub directly from the toolbar).
-2. Extract locally if downloaded as a ZIP, then run:
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: KRISHISATHI AI"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
-```
-
